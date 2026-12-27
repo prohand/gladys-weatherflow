@@ -35,6 +35,7 @@ import {
 } from '../devices/tempest.js';
 import * as units from '../units.js';
 import { localize, pick } from '../i18n.js';
+import { dateFormatter } from '../dateFormatter.js';
 
 const logger = createLogger({ name: 'engine' });
 
@@ -63,7 +64,7 @@ const HEARTBEAT_MS = 30 * MINUTE_MS;
  * @param {string} [timeZone]
  */
 export function dayKey(epochSeconds, timeZone) {
-  return new Intl.DateTimeFormat('en-CA', {
+  return dateFormatter('en-CA', {
     timeZone: timeZone || undefined,
     year: 'numeric',
     month: '2-digit',

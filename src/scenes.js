@@ -21,6 +21,7 @@ import { cardinal } from './tempest/protocol.js';
 import { fetchDailyForecast } from './tempest/cloud.js';
 import { findStation } from './devices/tempest.js';
 import * as units from './units.js';
+import { dateFormatter } from './dateFormatter.js';
 
 const logger = createLogger({ name: 'scenes' });
 
@@ -73,7 +74,7 @@ function clock(epochSeconds, timeZone) {
   if (typeof epochSeconds !== 'number') {
     return null;
   }
-  return new Intl.DateTimeFormat('en-GB', {
+  return dateFormatter('en-GB', {
     timeZone: timeZone || undefined,
     hour: '2-digit',
     minute: '2-digit',
